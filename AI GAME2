@@ -1,0 +1,47 @@
+# DFS Game - Find Path from Start (S) to Goal (G)
+
+maze = [
+    ['S', '.', '.', '#'],
+    ['#', '#', '.', '#'],
+    ['.', '.', '.', '.'],
+    ['#', '#', '.', 'G']
+]
+
+rows = len(maze)
+cols = len(maze[0])
+
+# Find start position
+for i in range(rows):
+    for j in range(cols):
+        if maze[i][j] == 'S':
+            start = (i, j)
+
+visited = set()
+
+def dfs(x, y):
+    if (x, y) in visited:
+        return False
+
+    visited.add((x, y))
+
+    if maze[x][y] == 'G':
+        print("Goal Reached!")
+        return True
+
+    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+    for dx, dy in directions:
+        nx, ny = x + dx, y + dy
+
+        if 0 <= nx < rows and 0 <= ny < cols:
+            if maze[nx][ny] != '#':
+                if dfs(nx, ny):
+                    return True
+
+    return False
+
+# Run DFS
+if dfs(start[0], start[1]):
+    print("Path found using DFS")
+else:
+    print("No path found")
